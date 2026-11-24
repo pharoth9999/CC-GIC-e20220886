@@ -120,8 +120,8 @@ Auto Scaling responds to the failed instance automatically:
 
 ## Clean up
 
-- [ ] Auto Scaling group `MyAutoScalingGroup` deleted (this also terminates its instances).
-- [ ] Load balancer `MyLoadBalancer` deleted.
-- [ ] Target group `LoadBalancerTargetGroup` deleted.
-- [ ] Launch template `AutoScalingLaunchTemplate` deleted.
-- [ ] Security groups `LaunchTemplateSecurityGroup` and `LoadBalancerSecurityGroup` deleted.
+- [x] Auto Scaling group `MyAutoScalingGroup` deleted (this also terminates its instances).
+- [x] Load balancer `MyLoadBalancer` deleted.
+- [x] Target group `LoadBalancerTargetGroup` deleted.
+- [x] Launch template `AutoScalingLaunchTemplate` deleted.
+- [x] Security groups `LaunchTemplateSecurityGroup` and `LoadBalancerSecurityGroup` deleted.
