@@ -11,23 +11,23 @@
 
 ### Security group
 
-![Security group inbound rules](screen_shot/01-security-group.png)
+![Security group inbound rules](images/01-security-group.png)
 
 ### Key pair
 
-![Key pair](screen_shot/02-key-pair.png)
+![Key pair](images/02-key-pair.png)
 
 ### Instance details
 
-![Instance details](screen_shot/03-instance-details.png)
+![Instance details](images/03-instance-details.png)
 
 ### Browser test
 
-![Browser test](screen_shot/04-browser-test.png)
+![Browser test](images/04-browser-test.png)
 
 ### SSH connection
 
-![SSH connection](screen_shot/05-ssh-connection.png)
+![SSH connection](images/05-ssh-connection.png)
 
 Did you connect with your own SSH client or with EC2 Instance Connect?
 
@@ -43,19 +43,19 @@ ssh -i ~/.ssh/aws-bootstrap-key-pair.pem ec2-user@ec2-44-206-239-80.compute-1.am
 
 ### Launch configuration
 
-![Launch configuration](screen_shot/06-challenge-launch.png)
+![Launch configuration](images/06-challenge-launch.png)
 
 ### Security group
 
-![Challenge security group](screen_shot/07-challenge-security-group.png)
+![Challenge security group](images/07-challenge-security-group.png)
 
 ### Running instance
 
-![Challenge instance](screen_shot/08-challenge-instance.png)
+![Challenge instance](images/08-challenge-instance.png)
 
 ### Commands on the instance
 
-![Terminal commands](screen_shot/09-challenge-terminal.png)
+![Terminal commands](images/09-challenge-terminal.png)
 
 Paste the commands you ran to install the web server and create `index.html`:
 
@@ -69,7 +69,7 @@ curl localhost
 
 ### Browser test
 
-![Welcome to the EC2 Challenge](screen_shot/10-challenge-browser.png)
+![Welcome to the EC2 Challenge](images/10-challenge-browser.png)
 
 ---
 
@@ -93,5 +93,5 @@ curl localhost
 
 ## Clean up
 
-- ✅ Part 1.1: instance terminated, key pair and security group deleted.
-- ✅ Part 1.2: instance terminated, security group (and key pair, if any) deleted.
+- [x] Part 1.1: instance terminated, key pair and security group deleted.
+- [x] Part 1.2: instance terminated, security group (and key pair, if any) deleted.

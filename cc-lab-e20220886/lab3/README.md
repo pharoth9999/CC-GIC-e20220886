@@ -13,13 +13,13 @@
 
 #### S3 bucket
 
-![S3 bucket list](screen_shot/01-s3-bucket-list.png)
+![S3 bucket list](images/01-s3-bucket-list.png)
 
 The bucket `static-web-bucket-474495693303` was created in **US East (N. Virginia) us-east-1**. Adding the account ID to the name keeps it globally unique.
 
 #### Uploaded objects
 
-![S3 objects](screen_shot/02-s3-objects.png)
+![S3 objects](images/02-s3-objects.png)
 
 The bucket contains the two website files, both in the **Standard** storage class:
 
@@ -28,7 +28,7 @@ The bucket contains the two website files, both in the **Standard** storage clas
 
 #### Website in the browser
 
-![S3 static website](screen_shot/03-s3-website.png)
+![S3 static website](images/03-s3-website.png)
 
 Opening the website endpoint `http://static-web-bucket-474495693303.s3-website-us-east-1.amazonaws.com` shows the "Understanding AWS Storage Options - From Zero to Hero" page from `index.html`. This proves static website hosting is enabled and the objects can be read publicly.
 
@@ -36,7 +36,7 @@ Opening the website endpoint `http://static-web-bucket-474495693303.s3-website-u
 
 #### Mounting the volume and checking the data
 
-![EBS mount on instance-1](screen_shot/04-ebs-volumes.png)
+![EBS mount on instance-1](images/04-ebs-volumes.png)
 
 On `instance-1` (i-08ab1a8b6eb440ada, 172.31.40.235), I unmounted the volume, mounted `/dev/nvme1n1` again at `/mnt/my-ebs-volume`, and listed its contents. `lsblk` shows the 8 GB disk mounted, and `testfile.txt` still reads `This is a test file`, so the data stays on the volume after it is unmounted.
 
@@ -50,7 +50,7 @@ cat /mnt/my-ebs-volume/testfile.txt
 
 #### Attached volume seen by `lsblk`
 
-![lsblk on instance-1](screen_shot/05-ebs-lsblk..png)
+![lsblk on instance-1](images/05-ebs-lsblk.png)
 
 `lsblk` on `instance-1` lists two disks:
 
@@ -59,7 +59,7 @@ cat /mnt/my-ebs-volume/testfile.txt
 
 #### Volume moved to a second instance
 
-![EBS on instance-2](screen_shot/06-ebs-second-instance.png)
+![EBS on instance-2](images/06-ebs-second-instance.png)
 
 I detached the volume from `instance-1` and attached it to `instance-2` (i-0d306f34f54424d9a, 172.31.44.77). After mounting `/dev/nvme1n1` there, `cat testfile.txt` returns `This is a test file`. The data written on the first instance moved with the volume, because an EBS volume is a separate disk that can attach to one instance at a time.
 
@@ -73,7 +73,7 @@ cat /mnt/my-ebs-volume/testfile.txt
 
 #### EFS file system
 
-![EFS file system](screen_shot/07-efs-file-system.png)
+![EFS file system](images/07-efs-file-system.png)
 
 The file system `clab-efs` (fs-01ace137785c8e04d) is **Available**, with these settings:
 
@@ -85,7 +85,7 @@ The file system `clab-efs` (fs-01ace137785c8e04d) is **Available**, with these s
 
 #### Writing a file from instance-1
 
-![EFS write from instance-1](screen_shot/08-efs-write.png)
+![EFS write from instance-1](images/08-efs-write.png)
 
 On `instance-1` (172.31.40.235), `df -h | grep efs` shows the EFS mounted at `/home/ubuntu/efsmount`. I then wrote `file_from_1.txt` into it, and `ls` lists the new file.
 
@@ -98,7 +98,7 @@ ls
 
 #### Reading the file from instance-3
 
-![EFS read from instance-3](screen_shot/09-efs-read.png)
+![EFS read from instance-3](images/09-efs-read.png)
 
 On `instance-3` (i-024b99e21e1c7aafa, 172.31.10.100), I mounted the same file system with `amazon-efs-utils`. `ls` and `cat` then show `file_from_1.txt` and its text. Unlike EBS, EFS can be mounted by many instances at the same time, and they all see the same files.
 
